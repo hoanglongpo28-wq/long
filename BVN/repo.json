@@ -1,0 +1,149 @@
+{
+  "name": "BVN cho JinSB · Giao diện",
+  "description": "Bản viết lại độc lập cho JinSB. Màn hình chính, Dock, biểu tượng và huy hiệu. Không chính thức.",
+  "packages": [
+    {
+      "id": "vn.long.home.clean",
+      "name": "Màn hình gọn",
+      "description": "Ẩn cụm chấm trang và nút Tìm kiếm, chỉnh độ rõ của tên ứng dụng. Tham khảo GhostBoard.",
+      "prefs": [
+        {
+          "kind": "switch",
+          "key": "page",
+          "title": "Ẩn chấm trang và nút Tìm kiếm",
+          "default": true
+        },
+        {
+          "kind": "switch",
+          "key": "labels",
+          "title": "Chỉnh tên dưới biểu tượng",
+          "default": true
+        },
+        {
+          "kind": "slider",
+          "key": "opacity",
+          "title": "Độ rõ của tên (%)",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0
+        },
+        {
+          "kind": "note",
+          "title": "Đặt 0% để ẩn tên. Một số bản iOS dùng chung một cụm cho Tìm kiếm và chấm trang. Tắt tùy chọn để hiện lại."
+        }
+      ],
+      "version": "1.0.0",
+      "section": "SpringBoard",
+      "script": "// JavaScript | tweak.js | JinSB 1.0.0 | SpringBoard UI · Màn hình gọn\n(() => {\n  \"use strict\";\n  let enabled=true;\n  const has=(o,s)=>{ try {return !!(o && o.respondsToSelector_(s));} catch (_) {return false;} };\n  function get(o,s,...args) {\n    try {return has(o,s)?o.call(s,...args):null;} catch (_) {return null;}\n  }\n  function send(o,s,...args) {\n    try {if (has(o,s)) {o.call(s,...args);return true;}} catch (_) {}\n    return false;\n  }\n  function group(name) {\n    try {return cls(name)?Array.from(views(name) || []):[];} catch (_) {return [];}\n  }\n  const flag=(k,d=false)=>pref(k)==null?d:!!pref(k);\n  function value(k,d,lo,hi) {\n    const raw=pref(k),n=raw==null || raw===\"\"?d:Number(raw);\n    return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;\n  }\n  function gone(o,selector,arg) {\n    if (typeof whenGone===\"function\") {try {whenGone(o,selector,arg);} catch (_) {}}\n  }\n  // Native objects may return through a different wrapper on the next pass.\n  const states=new Map();\n  function state(view,key,begin) {\n    const id=get(view,\"hash\") ?? view;\n    let entries=states.get(id);\n    if (!entries) {entries=[];states.set(id,entries);}\n    let r=entries.find(x=>x.key===key && (x.view===view || get(x.view,\"isEqual:\",view)));\n    if (!r) {\n      const undo=begin();\n      if (!undo) return null;\n      r={view,key,undo};entries.push(r);\n    }\n    r.used=true;return r;\n  }\n  function sweep(all) {\n    for (const [id,list] of states) {\n      const active=[];\n      for (const r of list) {\n        if (r.used && !all) {r.used=false;active.push(r);}\n        else {try {r.undo(r);} catch (_) {}}\n      }\n      if (active.length) states.set(id,active);else states.delete(id);\n    }\n  }\n\n  function hide(v) {\n    if (!v || !has(v,\"setHidden:\") || !has(v,\"isHidden\")) return;\n    const r=state(v,\"hidden\",()=>{\n      if (get(v,\"isHidden\")) return null;\n      gone(v,\"setHidden:\",0);\n      return ()=>{if(get(v,\"isHidden\"))send(v,\"setHidden:\",false);};\n    });\n    if (r && !get(v,\"isHidden\")) send(v,\"setHidden:\",true);\n  }\n\n  function label(icon,alpha) {\n    if (get(icon,\"isInDock\") || get(icon,\"isEditing\")) return;\n    const v=get(icon,\"labelView\") || get(icon,\"iconLabelView\") || get(icon,\"_labelView\");\n    if (v && alpha===0) {hide(v);return;}\n    const target=v || icon;\n    const read=v?\"alpha\":\"iconLabelAlpha\",write=v?\"setAlpha:\":\"setIconLabelAlpha:\";\n    if (!has(target,write)) return;\n    const current=get(target,read);\n    const r=state(target,\"label\",()=>{\n      // Never unhide an originally invisible label, e.g. in the Dock.\n      if (current!=null && current<=0) return null;\n      const original=typeof current===\"number\"?current:1;\n      if (!v && current==null && alpha>0) return null;\n      return record=>{\n        const now=get(target,read);\n        if (now==null || Math.abs(now-record.last)<0.005) send(target,write,original);\n      };\n    });\n    if (!r) return;\n    r.last=alpha;\n    if (current==null || Math.abs(current-alpha)>0.005) send(target,write,alpha);\n  }\n  function refresh() {\n    if (flag(\"page\",true)) {\n      for (const name of [\"SBIconListPageControl\",\"SBHPageControl\",\"SBHSearchPillView\"])\n        for (const dots of group(name)) hide(dots);\n    }\n    if (!flag(\"labels\",true)) return;\n    const opacity=value(\"opacity\",0,0,100)/100;\n    if (opacity===1) return;\n    for (const icon of group(\"SBIconView\")) label(icon,opacity);\n  }\n\n  function update(reset=false) {\n    if (reset || !enabled) sweep(true);\n    if (!enabled) return;\n    try {refresh();} catch (_) {log(\"Giao diện chưa hỗ trợ một số tùy chọn.\");}\n    sweep(false);\n  }\n  onPrefs(()=>update(true));\n  onSwitch(on=>{enabled=!!on;update(true);});\n  update();\n  every(4,()=>{if (enabled) update();});\n})();\n"
+    },
+    {
+      "id": "vn.long.dock.clean",
+      "name": "Dock tùy chỉnh",
+      "description": "Ẩn nền kính, bóng hoặc toàn bộ Dock. Tham khảo Ẩn Thanh Dock và Docky.",
+      "prefs": [
+        {
+          "kind": "switch",
+          "key": "glass",
+          "title": "Ẩn nền Dock",
+          "default": true
+        },
+        {
+          "kind": "switch",
+          "key": "shadow",
+          "title": "Ẩn bóng dưới Dock",
+          "default": true
+        },
+        {
+          "kind": "switch",
+          "key": "dock",
+          "title": "Ẩn cả Dock và các biểu tượng trong Dock",
+          "default": false
+        },
+        {
+          "kind": "note",
+          "title": "Tắt Ẩn cả Dock để dùng lại các biểu tượng. Gói giữ nguyên vị trí các app và khoảng trống dành cho Dock."
+        }
+      ],
+      "version": "1.0.0",
+      "section": "SpringBoard",
+      "script": "// JavaScript | tweak.js | JinSB 1.0.0 | SpringBoard UI · Dock tùy chỉnh\n(() => {\n  \"use strict\";\n  let enabled=true;\n  const has=(o,s)=>{ try {return !!(o && o.respondsToSelector_(s));} catch (_) {return false;} };\n  function get(o,s,...args) {\n    try {return has(o,s)?o.call(s,...args):null;} catch (_) {return null;}\n  }\n  function send(o,s,...args) {\n    try {if (has(o,s)) {o.call(s,...args);return true;}} catch (_) {}\n    return false;\n  }\n  function group(name) {\n    try {return cls(name)?Array.from(views(name) || []):[];} catch (_) {return [];}\n  }\n  const flag=(k,d=false)=>pref(k)==null?d:!!pref(k);\n\n  function gone(o,selector,arg) {\n    if (typeof whenGone===\"function\") {try {whenGone(o,selector,arg);} catch (_) {}}\n  }\n  // Native objects may return through a different wrapper on the next pass.\n  const states=new Map();\n  function state(view,key,begin) {\n    const id=get(view,\"hash\") ?? view;\n    let entries=states.get(id);\n    if (!entries) {entries=[];states.set(id,entries);}\n    let r=entries.find(x=>x.key===key && (x.view===view || get(x.view,\"isEqual:\",view)));\n    if (!r) {\n      const undo=begin();\n      if (!undo) return null;\n      r={view,key,undo};entries.push(r);\n    }\n    r.used=true;return r;\n  }\n  function sweep(all) {\n    for (const [id,list] of states) {\n      const active=[];\n      for (const r of list) {\n        if (r.used && !all) {r.used=false;active.push(r);}\n        else {try {r.undo(r);} catch (_) {}}\n      }\n      if (active.length) states.set(id,active);else states.delete(id);\n    }\n  }\n\n  function hide(v) {\n    if (!v || !has(v,\"setHidden:\") || !has(v,\"isHidden\")) return;\n    const r=state(v,\"hidden\",()=>{\n      if (get(v,\"isHidden\")) return null;\n      gone(v,\"setHidden:\",0);\n      return ()=>{if(get(v,\"isHidden\"))send(v,\"setHidden:\",false);};\n    });\n    if (r && !get(v,\"isHidden\")) send(v,\"setHidden:\",true);\n  }\n\n  function glass(v) {\n    if (!has(v,\"sbh_applyDockGlass\") || !has(v,\"sbh_removeGlass\")) return;\n    const r=state(v,\"platter\",()=>{\n      if (!get(v,\"sbh_hasGlass\")) return null;\n      gone(v,\"sbh_applyDockGlass\",0);\n      return ()=>{if (!get(v,\"sbh_hasGlass\")) send(v,\"sbh_applyDockGlass\");};\n    });\n    if (r && get(v,\"sbh_hasGlass\")) send(v,\"sbh_removeGlass\");\n  }\n  function refresh() {\n    const background=flag(\"glass\",true),shadow=flag(\"shadow\",true),all=flag(\"dock\");\n    for (const name of [\"SBDockView\",\"SBFloatingDockView\"]) {\n      for (const dock of group(name)) {\n        if (all) hide(dock);\n        if (background) {\n          const back=get(dock,\"backgroundView\") || get(dock,\"_backgroundView\");\n          if (back && back!==dock && !get(back,\"isEqual:\",dock) && !has(back,\"sbh_hasGlass\")) hide(back);\n        }\n        if (shadow) hide(get(dock,\"shadowView\"));\n      }\n    }\n    for (const v of group(\"SBFloatingDockPlatterView\")) {\n      if (background) glass(v);\n      if (shadow) for (const child of get(v,\"subviews\") || []) {\n        if (String(get(child,\"class\"))===\"UIImageView\") hide(child);\n      }\n    }\n  }\n\n  function update(reset=false) {\n    if (reset || !enabled) sweep(true);\n    if (!enabled) return;\n    try {refresh();} catch (_) {log(\"Giao diện chưa hỗ trợ một số tùy chọn.\");}\n    sweep(false);\n  }\n  onPrefs(()=>update(true));\n  onSwitch(on=>{enabled=!!on;update(true);});\n  update();\n  every(4,()=>{if (enabled) update();});\n})();\n"
+    },
+    {
+      "id": "vn.long.icons.style",
+      "name": "Biểu tượng tùy chỉnh",
+      "description": "Chỉnh cỡ phần ảnh của biểu tượng, tùy chọn lật ngẫu nhiên theo kiểu Random Icon Flip.",
+      "prefs": [
+        {
+          "kind": "slider",
+          "key": "scale",
+          "title": "Kích thước hình (%)",
+          "min": 70,
+          "max": 115,
+          "step": 1,
+          "default": 90
+        },
+        {
+          "kind": "switch",
+          "key": "flip",
+          "title": "Lật ngẫu nhiên một biểu tượng",
+          "default": false
+        },
+        {
+          "kind": "slider",
+          "key": "interval",
+          "title": "Khoảng cách giữa hai lần lật (giây)",
+          "min": 4,
+          "max": 40,
+          "step": 4,
+          "default": 12
+        },
+        {
+          "kind": "note",
+          "title": "Vùng chạm và lưới giữ nguyên. Tạm dừng lật nếu iOS báo Giảm chuyển động hoặc nguồn điện thấp."
+        }
+      ],
+      "version": "1.0.0",
+      "section": "SpringBoard",
+      "script": "// JavaScript | tweak.js | JinSB 1.0.0 | SpringBoard UI · Biểu tượng tùy chỉnh\n(() => {\n  \"use strict\";\n  let enabled=true;\n  const has=(o,s)=>{ try {return !!(o && o.respondsToSelector_(s));} catch (_) {return false;} };\n  function get(o,s,...args) {\n    try {return has(o,s)?o.call(s,...args):null;} catch (_) {return null;}\n  }\n  function send(o,s,...args) {\n    try {if (has(o,s)) {o.call(s,...args);return true;}} catch (_) {}\n    return false;\n  }\n  function group(name) {\n    try {return cls(name)?Array.from(views(name) || []):[];} catch (_) {return [];}\n  }\n  const flag=(k,d=false)=>pref(k)==null?d:!!pref(k);\n  function value(k,d,lo,hi) {\n    const raw=pref(k),n=raw==null || raw===\"\"?d:Number(raw);\n    return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;\n  }\n\n  // Native objects may return through a different wrapper on the next pass.\n  const states=new Map();\n  function state(view,key,begin) {\n    const id=get(view,\"hash\") ?? view;\n    let entries=states.get(id);\n    if (!entries) {entries=[];states.set(id,entries);}\n    let r=entries.find(x=>x.key===key && (x.view===view || get(x.view,\"isEqual:\",view)));\n    if (!r) {\n      const undo=begin();\n      if (!undo) return null;\n      r={view,key,undo};entries.push(r);\n    }\n    r.used=true;return r;\n  }\n  function sweep(all) {\n    for (const [id,list] of states) {\n      const active=[];\n      for (const r of list) {\n        if (r.used && !all) {r.used=false;active.push(r);}\n        else {try {r.undo(r);} catch (_) {}}\n      }\n      if (active.length) states.set(id,active);else states.delete(id);\n    }\n  }\n\n  const keyPrefix=\"vn.long.icons.\";\n  function reduced() {\n    const a=cls(\"UIAccessibility\");\n    return !!(get(a,\"isReduceMotionEnabled\") || get(a,\"reduceMotionEnabled\") ||\n      get(get(cls(\"NSProcessInfo\"),\"processInfo\"),\"isLowPowerModeEnabled\"));\n  }\n  function visible(v) {\n    if (!v || get(v,\"isHidden\") || (get(v,\"alpha\") ?? 1)<0.05) return false;\n    const window=get(v,\"window\");\n    return !has(v,\"window\") || !!(window && !get(window,\"isHidden\"));\n  }\n  function animate(v,key,path,from,to,seconds,repeat=false) {\n    const layer=get(v,\"layer\"),id=keyPrefix+key;\n    if (!layer || !has(layer,\"addAnimation:forKey:\") || !has(layer,\"removeAnimationForKey:\")) return;\n    const r=state(layer,id,()=>()=>send(layer,\"removeAnimationForKey:\",id));\n    if (!r) return;\n    if (get(layer,\"animationForKey:\",id) && (key!==\"size\" || Date.now()<(r.renew || 0))) return;\n    const a=get(cls(\"CABasicAnimation\"),\"animationWithKeyPath:\",path);\n    if (!a || !send(a,\"setFromValue:\",from) || !send(a,\"setToValue:\",to) || !send(a,\"setDuration:\",seconds)) return;\n    // Bounded effects expire automatically if the bridge is disconnected.\n    if (repeat) {\n      send(a,\"setAutoreverses:\",true);\n      send(a,\"setRepeatCount:\",Math.ceil(12/(2*seconds)));\n    }\n    if (send(layer,\"addAnimation:forKey:\",a,id)) r.renew=Date.now()+7800;\n  }\n\n  let last=0,previous=null;\n  function refresh() {\n    const scale=value(\"scale\",90,70,115)/100;\n    const flip=flag(\"flip\") && !reduced();\n    const due=flip && Date.now()-last>=value(\"interval\",12,4,40)*1000;\n    if (scale===1 && !due) return;\n    const candidates=[];\n    for (const icon of group(\"SBIconView\")) {\n      if (!visible(icon) || get(icon,\"isEditing\") || get(icon,\"isDragging\")) continue;\n      const image=get(icon,\"_iconImageView\") || get(icon,\"iconImageView\");\n      if (!visible(image)) continue;\n      const bounds=get(image,\"bounds\");\n      if (bounds && (bounds[2]<25 || bounds[2]>125 || Math.abs(bounds[2]-bounds[3])>8)) continue;\n      if (scale!==1) animate(image,\"size\",\"transform.scale\",scale,scale,12);\n      if (due) candidates.push(image);\n    }\n    if (candidates.length) {\n      let i=Math.floor(Math.random()*candidates.length);\n      if (candidates.length>1 && get(candidates[i],\"hash\")===previous) i=(i+1)%candidates.length;\n      const image=candidates[i];\n      animate(image,\"flip\",\"transform.rotation.y\",0,2*Math.PI,0.64);\n      previous=get(image,\"hash\");last=Date.now();\n    }\n  }\n\n  function update(reset=false) {\n    if (reset || !enabled) sweep(true);\n    if (!enabled) return;\n    try {refresh();} catch (_) {log(\"Giao diện chưa hỗ trợ một số tùy chọn.\");}\n    sweep(false);\n  }\n  onPrefs(()=>update(true));\n  onSwitch(on=>{enabled=!!on;update(true);});\n  update();\n  every(4,()=>{if (enabled) update();});\n})();\n"
+    },
+    {
+      "id": "vn.long.badges.pulse",
+      "name": "Huy hiệu động",
+      "description": "Tạo nhịp phồng nhẹ cho huy hiệu thông báo. Tham khảo Badge Breathing và animemybadges.",
+      "prefs": [
+        {
+          "kind": "slider",
+          "key": "peak",
+          "title": "Kích thước lớn nhất (%)",
+          "min": 100,
+          "max": 130,
+          "step": 1,
+          "default": 112
+        },
+        {
+          "kind": "slider",
+          "key": "duration",
+          "title": "Thời gian một nhịp (ms)",
+          "min": 800,
+          "max": 3200,
+          "step": 100,
+          "default": 1800
+        },
+        {
+          "kind": "switch",
+          "key": "fade",
+          "title": "Làm mờ nhẹ theo nhịp",
+          "default": false
+        },
+        {
+          "kind": "note",
+          "title": "Giữ nguyên số thông báo của ứng dụng. Tạm dừng nếu iOS báo Giảm chuyển động hoặc nguồn điện thấp."
+        }
+      ],
+      "version": "1.0.0",
+      "section": "SpringBoard",
+      "script": "// JavaScript | tweak.js | JinSB 1.0.0 | SpringBoard UI · Huy hiệu động\n(() => {\n  \"use strict\";\n  let enabled=true;\n  const has=(o,s)=>{ try {return !!(o && o.respondsToSelector_(s));} catch (_) {return false;} };\n  function get(o,s,...args) {\n    try {return has(o,s)?o.call(s,...args):null;} catch (_) {return null;}\n  }\n  function send(o,s,...args) {\n    try {if (has(o,s)) {o.call(s,...args);return true;}} catch (_) {}\n    return false;\n  }\n  function group(name) {\n    try {return cls(name)?Array.from(views(name) || []):[];} catch (_) {return [];}\n  }\n  const flag=(k,d=false)=>pref(k)==null?d:!!pref(k);\n  function value(k,d,lo,hi) {\n    const raw=pref(k),n=raw==null || raw===\"\"?d:Number(raw);\n    return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;\n  }\n\n  // Native objects may return through a different wrapper on the next pass.\n  const states=new Map();\n  function state(view,key,begin) {\n    const id=get(view,\"hash\") ?? view;\n    let entries=states.get(id);\n    if (!entries) {entries=[];states.set(id,entries);}\n    let r=entries.find(x=>x.key===key && (x.view===view || get(x.view,\"isEqual:\",view)));\n    if (!r) {\n      const undo=begin();\n      if (!undo) return null;\n      r={view,key,undo};entries.push(r);\n    }\n    r.used=true;return r;\n  }\n  function sweep(all) {\n    for (const [id,list] of states) {\n      const active=[];\n      for (const r of list) {\n        if (r.used && !all) {r.used=false;active.push(r);}\n        else {try {r.undo(r);} catch (_) {}}\n      }\n      if (active.length) states.set(id,active);else states.delete(id);\n    }\n  }\n\n  const keyPrefix=\"vn.long.badges.\";\n  function reduced() {\n    const a=cls(\"UIAccessibility\");\n    return !!(get(a,\"isReduceMotionEnabled\") || get(a,\"reduceMotionEnabled\") ||\n      get(get(cls(\"NSProcessInfo\"),\"processInfo\"),\"isLowPowerModeEnabled\"));\n  }\n  function visible(v) {\n    if (!v || get(v,\"isHidden\") || (get(v,\"alpha\") ?? 1)<0.05) return false;\n    const window=get(v,\"window\");\n    return !has(v,\"window\") || !!(window && !get(window,\"isHidden\"));\n  }\n  function animate(v,key,path,from,to,seconds,repeat=false) {\n    const layer=get(v,\"layer\"),id=keyPrefix+key;\n    if (!layer || !has(layer,\"addAnimation:forKey:\") || !has(layer,\"removeAnimationForKey:\")) return;\n    const r=state(layer,id,()=>()=>send(layer,\"removeAnimationForKey:\",id));\n    if (!r) return;\n    if (get(layer,\"animationForKey:\",id) && (key!==\"size\" || Date.now()<(r.renew || 0))) return;\n    const a=get(cls(\"CABasicAnimation\"),\"animationWithKeyPath:\",path);\n    if (!a || !send(a,\"setFromValue:\",from) || !send(a,\"setToValue:\",to) || !send(a,\"setDuration:\",seconds)) return;\n    // Bounded effects expire automatically if the bridge is disconnected.\n    if (repeat) {\n      send(a,\"setAutoreverses:\",true);\n      send(a,\"setRepeatCount:\",Math.ceil(12/(2*seconds)));\n    }\n    if (send(layer,\"addAnimation:forKey:\",a,id)) r.renew=Date.now()+7800;\n  }\n\n  function refresh() {\n    if (reduced()) return;\n    const peak=value(\"peak\",112,100,130)/100;\n    const half=value(\"duration\",1800,800,3200)/2000;\n    const fade=flag(\"fade\");\n    if (peak===1 && !fade) return;\n    const badges=[...group(\"SBIconBadgeView\"),...group(\"SBHIconBadgeView\")];\n    if (!badges.length) {\n      for (const icon of group(\"SBIconView\")) {\n        const badge=get(icon,\"badgeView\") || get(icon,\"_badgeView\");\n        if (badge) badges.push(badge);\n      }\n    }\n    for (const v of badges) {\n      if (!visible(v)) continue;\n      if (peak!==1) animate(v,\"scale\",\"transform.scale\",1,peak,half,true);\n      if (fade) animate(v,\"opacity\",\"opacity\",1,0.60,half,true);\n    }\n  }\n\n  function update(reset=false) {\n    if (reset || !enabled) sweep(true);\n    if (!enabled) return;\n    try {refresh();} catch (_) {log(\"Giao diện chưa hỗ trợ một số tùy chọn.\");}\n    sweep(false);\n  }\n  onPrefs(()=>update(true));\n  onSwitch(on=>{enabled=!!on;update(true);});\n  update();\n  every(4,()=>{if (enabled) update();});\n})();\n"
+    }
+  ]
+}
