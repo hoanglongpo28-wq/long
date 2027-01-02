@@ -1,10 +1,14 @@
 # Dot Ads cho Safari
 
+[Tải IPA chưa ký](https://raw.githubusercontent.com/hoanglongpo28-wq/long/main/DotAds/DotAds-unsigned.ipa) · [Tải dự án Xcode](https://raw.githubusercontent.com/hoanglongpo28-wq/long/main/DotAds/DotAds-Xcode.zip)
+
+Bản dựng [GitHub Actions](https://github.com/hoanglongpo28-wq/long/actions/runs/53310966674) gồm ứng dụng và tiện ích Safari. Cần ký cả hai với hồ sơ phù hợp, giữ lại tệp `.appex`. Đã xác nhận cấu trúc gói và bản dựng ARM64. Chưa thử trên iPhone thật.
+
 ## Chạy độc lập trên iPhone
 
 Thư mục [Safari](./Safari) chứa **Safari Web Extension** cho các trang HTTP và HTTPS được cấp quyền. Bản này không cần wBlock hoặc JinSB khi chạy. [DotAds-Safari.zip](./DotAds-Safari.zip) là gói web extension dành cho trình đóng gói của Apple. iOS cần ứng dụng chứa tiện ích đã ký để cài trên máy.
 
-1. Dùng máy Mac có Xcode. Mở Terminal trong thư mục `DotAds` và chạy `PROJECT_ONLY=1 bash ios/build.sh`. Mở tệp `.xcodeproj` mà lệnh in ra.
+1. Trên máy Mac, giải nén `DotAds-Xcode.zip` và mở `Project/DotAds/DotAds.xcodeproj`. Để tự tạo lại dự án từ mã nguồn, chạy `PROJECT_ONLY=1 bash ios/build.sh` trong thư mục `DotAds`.
 2. Trong **Signing & Capabilities**, chọn Team cho ứng dụng và tiện ích. Chọn các Bundle ID thuộc tài khoản của bạn, giữ ID tiện ích bắt đầu bằng ID của ứng dụng và dấu chấm. Chọn iPhone và nhấn **Run**.
 3. Trên iPhone, mở **Cài đặt → Ứng dụng → Safari → Tiện ích mở rộng → Dot Ads**. Bật và cho phép trên các trang muốn lọc. Tải lại tab.
 4. Chạm chấm màu để bật tắt, nhấn giữ để chỉnh quy tắc. Nút trong menu tiện ích Safari tạm ngừng toàn bộ Dot Ads sau khi tải lại trang.
