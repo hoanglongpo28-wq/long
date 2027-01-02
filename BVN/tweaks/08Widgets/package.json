@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.widgets",
+  "name": "Nền tiện ích",
+  "description": "Bỏ hoặc giảm độ đục của lớp nền widget mà SpringBoard cung cấp riêng.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ rõ của nền (%)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Bo góc nền (pt)",
+      "default": 22,
+      "min": 0,
+      "max": 38,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Widget tự vẽ nền hoặc chỉ hiển thị một ảnh duy nhất sẽ được giữ nguyên."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

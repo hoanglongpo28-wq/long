@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.music.panel",
+  "name": "Thẻ phát nhạc",
+  "description": "Giảm độ đục nền thẻ phát nhạc, bo góc ảnh bìa và tùy chọn xoay ảnh.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ rõ của nền (%)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Góc ảnh bìa (pt)",
+      "default": 18,
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "spin",
+      "title": "Xoay ảnh bìa",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ tác động đến thẻ nhạc do SpringBoard vẽ. Hiệu ứng xoay tạm dừng khi hệ thống báo tiết kiệm pin."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

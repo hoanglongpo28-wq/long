@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.keydock",
+  "name": "Nền thanh bàn phím",
+  "description": "Chỉnh màu dải dưới bàn phím trong SpringBoard, hỗ trợ nền đen OLED và nền màu.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "black",
+      "title": "Nền đen",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ đậm (%)",
+      "default": 100,
+      "min": 15,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ đổi nền của thanh dưới nếu iOS tạo thanh trong SpringBoard. Không truy cập phím hoặc nội dung nhập."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.badges.pulse",
+  "name": "Huy hiệu động",
+  "description": "Tạo nhịp phồng nhẹ cho huy hiệu thông báo. Tham khảo Badge Breathing và animemybadges.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "peak",
+      "title": "Kích thước lớn nhất (%)",
+      "min": 100,
+      "max": 130,
+      "step": 1,
+      "default": 112
+    },
+    {
+      "kind": "slider",
+      "key": "duration",
+      "title": "Thời gian một nhịp (ms)",
+      "min": 800,
+      "max": 3200,
+      "step": 100,
+      "default": 1800
+    },
+    {
+      "kind": "switch",
+      "key": "fade",
+      "title": "Làm mờ nhẹ theo nhịp",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Giữ nguyên số thông báo của ứng dụng. Tạm dừng nếu iOS báo Giảm chuyển động hoặc nguồn điện thấp."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.switcher.motion",
+  "name": "Hiệu ứng đa nhiệm",
+  "description": "Thêm nhịp chuyển khi thẻ đa nhiệm xuất hiện. Tùy chỉnh độ phóng và góc bo.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "size",
+      "title": "Kích thước ban đầu (%)",
+      "default": 91,
+      "min": 75,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "time",
+      "title": "Thời gian vào (ms)",
+      "default": 260,
+      "min": 150,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "kind": "switch",
+      "key": "round",
+      "title": "Chỉnh bo góc",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Bán kính (pt)",
+      "default": 24,
+      "min": 8,
+      "max": 42,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Bỏ qua chuyển động khi hệ thống báo nguồn điện thấp hoặc Giảm chuyển động."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

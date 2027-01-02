@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.cc.modules",
+  "name": "Ô điều khiển",
+  "description": "Bo góc và làm mờ nền từng ô trong Trung tâm điều khiển.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Bo góc (pt)",
+      "default": 18,
+      "min": 0,
+      "max": 45,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ rõ của nền (%)",
+      "default": 84,
+      "min": 25,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "tint",
+      "title": "Phủ màu nền",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "note",
+      "title": "Không thay đổi kích thước lưới hoặc thao tác của nút."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

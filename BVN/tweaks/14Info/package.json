@@ -1,0 +1,73 @@
+{
+  "id": "vn.long.clock.info",
+  "name": "Lịch âm, giờ phụ và tốc độ mạng",
+  "description": "Hiện thêm một dòng bên dưới giờ. Chọn ngày âm tại Việt Nam, giờ UTC tùy chỉnh hoặc tốc độ mạng.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "mode",
+      "title": "0 lịch âm · 1 giờ phụ · 2 tốc độ mạng",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "status",
+      "title": "Dưới giờ thanh trạng thái",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "lock",
+      "title": "Dưới đồng hồ màn hình khóa",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "offset",
+      "title": "Giờ phụ · lệch UTC (phút)",
+      "default": 420,
+      "min": -720,
+      "max": 840,
+      "step": 15
+    },
+    {
+      "kind": "switch",
+      "key": "weekday",
+      "title": "Thêm thứ và ngày dương",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "up",
+      "title": "Hiện tốc độ gửi thay cho nhận",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "y",
+      "title": "Dịch dòng trên thanh trạng thái (pt)",
+      "default": 0,
+      "min": -8,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "lockShift",
+      "title": "Dịch dòng trên màn hình khóa (pt)",
+      "default": 0,
+      "min": -22,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Lịch tính theo UTC+7, N là tháng nhuận. Tốc độ dùng tổng số byte của thiết bị. Giờ phụ là độ lệch cố định."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

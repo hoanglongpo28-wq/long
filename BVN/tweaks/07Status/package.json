@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.status.clean",
+  "name": "Thanh trạng thái gọn",
+  "description": "Ẩn riêng cột sóng, biểu tượng Wi-Fi hoặc pin trong SpringBoard.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "cell",
+      "title": "Ẩn cột sóng di động",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "wifi",
+      "title": "Ẩn biểu tượng Wi-Fi",
+      "default": false
+    },
+    {
+      "kind": "switch",
+      "key": "battery",
+      "title": "Ẩn biểu tượng pin",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Giữ đồng hồ, đèn báo micro và camera. Các tùy chọn chỉ đổi giao diện."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

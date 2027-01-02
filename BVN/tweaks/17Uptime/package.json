@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.cc.uptime",
+  "name": "Thời gian hoạt động",
+  "description": "Thêm thời gian hoạt động của hệ thống vào đầu Trung tâm điều khiển.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "short",
+      "title": "Chỉ ghi thời gian",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "size",
+      "title": "Cỡ chữ (pt)",
+      "default": 11,
+      "min": 9,
+      "max": 14,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "shift",
+      "title": "Vị trí dọc (pt)",
+      "default": 1,
+      "min": -12,
+      "max": 45,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Dùng systemUptime của iOS. Số giờ hoạt động có thể không tính thời gian máy ngủ."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

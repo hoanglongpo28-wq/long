@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.pages.motion",
+  "name": "Chuyển trang biểu tượng",
+  "description": "Hiệu ứng xoay, thu phóng hoặc trượt nhẹ khi trang biểu tượng được gắn vào màn hình chính.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "effect",
+      "title": "0 xoay nhẹ · 1 thu phóng · 2 trượt lên",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "duration",
+      "title": "Thời lượng (ms)",
+      "default": 350,
+      "min": 150,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "kind": "note",
+      "title": "Tùy iOS, trang lưu sẵn sẽ không chạy lại hiệu ứng khi vuốt. Không đổi thứ tự ứng dụng."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

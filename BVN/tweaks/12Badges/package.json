@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.badges.color",
+  "name": "Màu huy hiệu",
+  "description": "Đổi tông màu của huy hiệu thông báo. Giữ nguyên số và cho phép dùng chung với Huy hiệu động.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "slider",
+      "key": "strength",
+      "title": "Độ phủ màu (%)",
+      "default": 32,
+      "min": 10,
+      "max": 55,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Nếu iOS vẽ số và nền trên cùng một ảnh, màu chỉ phủ nhẹ lên ảnh."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

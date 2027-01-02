@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.cc.artwork",
+  "name": "Ảnh bìa trong nền nhạc",
+  "description": "Dùng ảnh bìa đang hiển thị làm nền mờ cho thẻ điều khiển nhạc.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "intensity",
+      "title": "Độ hiện của ảnh (%)",
+      "default": 30,
+      "min": 10,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Bo góc ảnh nền (pt)",
+      "default": 20,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ dùng ảnh đang hiện trên thẻ. Không lưu ảnh hoặc tên bài hát."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

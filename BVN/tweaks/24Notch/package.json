@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.battery.strip",
+  "name": "Vạch pin trên cùng",
+  "description": "Biểu diễn mức pin bằng hai vạch ngắn sát mép trên, chừa khoảng trống ở giữa cho cụm camera.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "gap",
+      "title": "Khoảng trống giữa (pt)",
+      "default": 146,
+      "min": 60,
+      "max": 230,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "width",
+      "title": "Độ dày (pt)",
+      "default": 3,
+      "min": 1,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "low",
+      "title": "Màu đỏ khi pin còn 20% hoặc ít hơn",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ dùng dữ liệu từ chỉ báo pin hiện có trong SpringBoard."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

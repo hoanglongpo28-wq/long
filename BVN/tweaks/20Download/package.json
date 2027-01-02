@@ -1,0 +1,34 @@
+{
+  "id": "vn.long.download.progress",
+  "name": "Tiến độ tải ứng dụng",
+  "description": "Hiển thị phần trăm tải và thanh tiến độ ngay trên biểu tượng ứng dụng đang cài.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "switch",
+      "key": "number",
+      "title": "Hiện phần trăm",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "bar",
+      "title": "Hiện thanh ngang",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ hiển thị khi biểu tượng cung cấp tiến độ. Tự gỡ nhãn khi tải xong."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.banners",
+  "name": "Thẻ thông báo",
+  "description": "Bo góc, chỉnh độ rõ và màu nền của thẻ thông báo. Không đọc nội dung tin.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "radius",
+      "title": "Bo góc (pt)",
+      "default": 24,
+      "min": 4,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ rõ của nền (%)",
+      "default": 86,
+      "min": 40,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "tint",
+      "title": "Thêm màu nền",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "note",
+      "title": "Có thể áp dụng cho cả thẻ thông báo ở màn hình khóa nếu iOS dùng chung loại giao diện."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

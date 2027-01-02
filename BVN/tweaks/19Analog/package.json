@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.lock.analog",
+  "name": "Đồng hồ kim",
+  "description": "Thêm mặt đồng hồ kim nhỏ bên cạnh giờ màn hình khóa, có kim giờ, phút và bốn vạch mốc.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "right",
+      "title": "Đặt bên phải",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "size",
+      "title": "Đường kính (pt)",
+      "default": 44,
+      "min": 32,
+      "max": 78,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "dy",
+      "title": "Dịch dọc (pt)",
+      "default": 0,
+      "min": -55,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "note",
+      "title": "Đồng hồ theo giờ trên máy. Không xóa giờ số của hệ thống."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "vn.long.icons.spacing",
+  "name": "Khoảng cách biểu tượng",
+  "description": "Điều chỉnh khoảng cách giữa các biểu tượng và dịch hàng theo chiều dọc. Không lưu thay đổi vào bố cục gốc.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "horizontal",
+      "title": "Khoảng cách ngang (%)",
+      "default": 95,
+      "min": 85,
+      "max": 104,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "vertical",
+      "title": "Khoảng cách dọc (%)",
+      "default": 96,
+      "min": 85,
+      "max": 104,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "offset",
+      "title": "Dịch dọc (pt)",
+      "default": 0,
+      "min": -30,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Bỏ qua Dock, thư mục, trang có widget và chế độ sửa màn hình. iOS có thể sắp xếp lại sau khi đổi trang."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,158 @@
+{
+  "01Home": [
+    "com.bvn.ghostboard.rf",
+    "com.bvn.ghostboard.rl"
+  ],
+  "02Dock": [
+    "com.BIENVANNHAT.andock",
+    "com.BIENVANNHAT.docky",
+    "com.bvn.ghostboard.rf",
+    "com.bvn.ghostboard.rl"
+  ],
+  "03Icons": [
+    "com.bvn.randomiconsflip"
+  ],
+  "04Badges": [
+    "com.bienvannhat-support.animemybadges",
+    "com.bvn.badgebreathing"
+  ],
+  "05HomeBar": [
+    "com.BIENVANNHAT.chromahomebarx",
+    "com.BIENVANNHAT.colorbar",
+    "com.BIENVANNHAT.homebarsizer",
+    "com.bvn.chromahomebarx",
+    "com.bvn.novabar"
+  ],
+  "06Folders": [
+    "com.BIENVANNHAT.folderplus",
+    "com.BIENVANNHAT.myfolderstitles"
+  ],
+  "07Status": [
+    "com.bvn.hidestatusbaritemsx"
+  ],
+  "08Widgets": [
+    "com.bvn.removewidgetbg"
+  ],
+  "09Switch": [
+    "com.bvn.betteruiswitch",
+    "com.bvn.switchtheme",
+    "com.bvn.switchtheme.rf",
+    "com.bvn.switchtheme.rl",
+    "com.bvn.spectrum",
+    "com.bvn.susudaynightswitch"
+  ],
+  "10Control": [
+    "com.BIENVANNHAT.bettercc",
+    "com.BIENVANNHAT.betterccxi",
+    "com.bvn.bettercc.rootless",
+    "com.bvn.cc26",
+    "com.bvn.cc26.rl",
+    "com.bvn.customizecc",
+    "com.bvn.jade",
+    "com.bvn.miuminuipro"
+  ],
+  "11Banners": [
+    "com.BIENVANNHAT.macosnotifications",
+    "com.bvn.floaty",
+    "com.repobvn.velvet2-rootless",
+    "dev.bvn.liddell"
+  ],
+  "12Badges": [
+    "com.bvn.tinge",
+    "vn.bvn.tinge-rootless"
+  ],
+  "13Clock": [
+    "com.REPOCYDIABVN.clockfonts",
+    "vn.bvnrepo.clockfonts",
+    "com.BIENVANNHAT.aimpro",
+    "com.BIENVANNHAT.aimprorooess",
+    "com.REPOCYDIABVN.aim",
+    "com.bienvannhat.aim",
+    "com.repocydiabvn.aim"
+  ],
+  "14Info": [
+    "com.BIENVANNBAT.runaway",
+    "com.BIENVANNHAT.dualclock2",
+    "com.BIENVANNHAT.lunartime",
+    "com.BIENVANNHAT.ntspeed",
+    "com.bvn.lunartime",
+    "com.bvn.ntspeed",
+    "com.bvn.ntspeed16-rootless",
+    "ios.REPOCYDIABVN.lunartime",
+    "com.bvn.weatherls"
+  ],
+  "15Battery": [
+    "com.BIENVANNHAT.batterypercent",
+    "com.BIENVANNHAT.bazzi",
+    "com.BIENVANNHAT.bazzi2",
+    "com.bvn.ampere",
+    "com.bvn.batterycricle",
+    "com.bvnsupport-phantrampin.Phantrampin",
+    "com.bvnsupport-phantrampin.phantrampin"
+  ],
+  "16Sliders": [
+    "com.bvn.sugarcane"
+  ],
+  "17Uptime": [
+    "com.bvn.uptime"
+  ],
+  "18Player": [
+    "cn.llld.playerbj",
+    "com.Axs.ccmusic",
+    "com.BIENVANNHAT.vinyl"
+  ],
+  "19Analog": [
+    "com.BIENVANNHAT.analog"
+  ],
+  "20Download": [
+    "com.BIENVANNHAT.downloadbar14"
+  ],
+  "21GroupCount": [
+    "com.bvn.notificationsgroupcount"
+  ],
+  "22Edge": [
+    "com.bvn.edge2",
+    "com.bvn.edge3"
+  ],
+  "23Switcher": [
+    "com.BIENVANNHAT.icarus",
+    "com.bvnsupportjailbreak.sakuraviethoa"
+  ],
+  "24Notch": [
+    "com.bvn.batterynotch"
+  ],
+  "25Power": [
+    "com.BIENVANNHAT.batteryflow-reborn",
+    "com.BIENVANNHAT.electrode",
+    "com.BIENVANNHAT.magsafe",
+    "com.bvn.lockscreenbatterymagsafe"
+  ],
+  "26Pages": [
+    "com.BIENVANNHAT.cylinder",
+    "com.bienvannhat.cylinderremmade",
+    "com.supportjailbreak.animplusVIETHOA",
+    "com.supportjailbreak.animplusviethoa"
+  ],
+  "27KeyDock": [
+    "com.BIENVANNHAT.key+",
+    "com.BIENVANNHAT.prokeys",
+    "com.REPOBVN.laetus",
+    "com.bvn.oledkeyboard",
+    "com.bvn.prokeys"
+  ],
+  "28Monitor": [
+    "com.bvn.keepeye",
+    "com.bvn.infobattery"
+  ],
+  "29Artwork": [
+    "com.bvn.ccmusicartwork"
+  ],
+  "30Spacing": [
+    "com.BIENVANNHAT.atria",
+    "com.BIENVANNHAT.homepluspro",
+    "com.bvn.griddy",
+    "com.supportjailbreak.boxy4vn",
+    "com.supportjailbreak.iconmoveViethoa",
+    "com.supportjailbreakv.iconspacer"
+  ]
+}

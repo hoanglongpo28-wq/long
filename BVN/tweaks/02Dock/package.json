@@ -1,0 +1,31 @@
+{
+  "id": "vn.long.dock.clean",
+  "name": "Dock tùy chỉnh",
+  "description": "Ẩn nền kính, bóng hoặc toàn bộ Dock. Tham khảo Ẩn Thanh Dock và Docky.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "glass",
+      "title": "Ẩn nền Dock",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "shadow",
+      "title": "Ẩn bóng dưới Dock",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "dock",
+      "title": "Ẩn cả Dock và các biểu tượng trong Dock",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Tắt Ẩn cả Dock để dùng lại các biểu tượng. Gói giữ nguyên vị trí các app và khoảng trống dành cho Dock."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.battery.notice",
+  "name": "Báo pin nhỏ",
+  "description": "Hiện thẻ tạm thời khi pin xuống ngưỡng đã chọn, khi cắm hoặc rút sạc trên màn hình chính.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "threshold",
+      "title": "Báo pin yếu (%)",
+      "default": 20,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    },
+    {
+      "kind": "switch",
+      "key": "charging",
+      "title": "Báo khi nối và ngắt sạc",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "duration",
+      "title": "Thời gian (giây)",
+      "default": 6,
+      "min": 2,
+      "max": 14,
+      "step": 2
+    },
+    {
+      "kind": "note",
+      "title": "Bổ sung thẻ riêng trên màn hình chính. iOS vẫn hiển thị cảnh báo nguồn mặc định."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

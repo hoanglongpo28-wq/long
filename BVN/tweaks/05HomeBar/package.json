@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.homebar",
+  "name": "Thanh Home",
+  "description": "Đổi màu, chiều dài và độ dày của thanh Home đang hiện. Giữ nguyên vùng vuốt của iOS.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "switch",
+      "key": "tint",
+      "title": "Đổi màu thanh Home",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "width",
+      "title": "Chiều dài (%)",
+      "default": 87,
+      "min": 45,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "height",
+      "title": "Độ dày (%)",
+      "default": 110,
+      "min": 60,
+      "max": 190,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ đổi hình thức thanh Home trong SpringBoard. Không thêm cử chỉ."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

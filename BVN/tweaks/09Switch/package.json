@@ -1,0 +1,34 @@
+{
+  "id": "vn.long.switch.colors",
+  "name": "Màu công tắc",
+  "description": "Chọn màu công tắc đang bật và đổi màu nút gạt theo giao diện sáng hoặc tối.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "switch",
+      "key": "adaptive",
+      "title": "Màu theo chế độ sáng, tối",
+      "default": false
+    },
+    {
+      "kind": "switch",
+      "key": "thumb",
+      "title": "Đổi màu nút gạt",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Áp dụng với UISwitch của SpringBoard. Giữ nguyên thao tác và trạng thái bật, tắt."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

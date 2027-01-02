@@ -1,0 +1,42 @@
+{
+  "id": "vn.long.folders.title",
+  "name": "Tiêu đề thư mục",
+  "description": "Đổi màu, độ rõ và cỡ chữ khi mở thư mục. Giữ nguyên tên đã đặt.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "switch",
+      "key": "tint",
+      "title": "Màu tùy chọn",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "size",
+      "title": "Cỡ tên thư mục (pt)",
+      "default": 28,
+      "min": 15,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "kind": "slider",
+      "key": "opacity",
+      "title": "Độ rõ (%)",
+      "default": 100,
+      "min": 15,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

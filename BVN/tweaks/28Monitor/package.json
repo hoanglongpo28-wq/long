@@ -1,0 +1,46 @@
+{
+  "id": "vn.long.home.monitor",
+  "name": "Thông số máy",
+  "description": "Dòng thông tin gọn trên màn hình chính, gồm RAM vật lý, số lõi đang hoạt động và mức nhiệt hệ thống.",
+  "prefs": [
+    {
+      "kind": "switch",
+      "key": "memory",
+      "title": "Tổng RAM vật lý",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "cores",
+      "title": "Số lõi hoạt động",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "temp",
+      "title": "Trạng thái nhiệt",
+      "default": true
+    },
+    {
+      "kind": "slider",
+      "key": "y",
+      "title": "Khoảng cách từ mép trên (pt)",
+      "default": 64,
+      "min": 0,
+      "max": 300,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "chip",
+      "title": "Nền tối",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Hiển thị tổng RAM theo GiB. Mức nhiệt theo phân loại của iOS, không phải nhiệt độ tính bằng độ C."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

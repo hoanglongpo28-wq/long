@@ -1,0 +1,49 @@
+{
+  "id": "vn.long.clock.style",
+  "name": "Chữ đồng hồ khóa",
+  "description": "Chỉnh phông giờ, màu chữ và kiểu số trên màn hình khóa dùng nhãn hệ thống.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "size",
+      "title": "Cỡ chữ giờ (pt)",
+      "default": 76,
+      "min": 45,
+      "max": 108,
+      "step": 1
+    },
+    {
+      "kind": "switch",
+      "key": "bold",
+      "title": "Chữ đậm",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "mono",
+      "title": "Chữ số rộng bằng nhau",
+      "default": true
+    },
+    {
+      "kind": "switch",
+      "key": "tint",
+      "title": "Đổi màu giờ",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "tone",
+      "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "kind": "note",
+      "title": "Nếu máy vẽ giờ bằng hiệu ứng thay vì nhãn, phông chữ sẽ không đổi."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

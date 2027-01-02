@@ -1,0 +1,37 @@
+{
+  "id": "vn.long.icons.style",
+  "name": "Biểu tượng tùy chỉnh",
+  "description": "Chỉnh cỡ phần ảnh của biểu tượng, tùy chọn lật ngẫu nhiên theo kiểu Random Icon Flip.",
+  "prefs": [
+    {
+      "kind": "slider",
+      "key": "scale",
+      "title": "Kích thước hình (%)",
+      "min": 70,
+      "max": 115,
+      "step": 1,
+      "default": 90
+    },
+    {
+      "kind": "switch",
+      "key": "flip",
+      "title": "Lật ngẫu nhiên một biểu tượng",
+      "default": false
+    },
+    {
+      "kind": "slider",
+      "key": "interval",
+      "title": "Khoảng cách giữa hai lần lật (giây)",
+      "min": 4,
+      "max": 40,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "kind": "note",
+      "title": "Vùng chạm và lưới giữ nguyên. Tạm dừng lật nếu iOS báo Giảm chuyển động hoặc nguồn điện thấp."
+    }
+  ],
+  "version": "1.0.0",
+  "section": "SpringBoard"
+}

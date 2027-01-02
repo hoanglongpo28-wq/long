@@ -1,0 +1,1075 @@
+{
+  "05HomeBar": {
+    "id": "vn.long.homebar",
+    "name": "Thanh Home",
+    "description": "Đổi màu, chiều dài và độ dày của thanh Home đang hiện. Giữ nguyên vùng vuốt của iOS.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "switch",
+        "key": "tint",
+        "title": "Đổi màu thanh Home",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "width",
+        "title": "Chiều dài (%)",
+        "default": 87,
+        "min": 45,
+        "max": 140,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "height",
+        "title": "Độ dày (%)",
+        "default": 110,
+        "min": 60,
+        "max": 190,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ đổi hình thức thanh Home trong SpringBoard. Không thêm cử chỉ."
+      }
+    ]
+  },
+  "06Folders": {
+    "id": "vn.long.folders.title",
+    "name": "Tiêu đề thư mục",
+    "description": "Đổi màu, độ rõ và cỡ chữ khi mở thư mục. Giữ nguyên tên đã đặt.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "switch",
+        "key": "tint",
+        "title": "Màu tùy chọn",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Cỡ tên thư mục (pt)",
+        "default": 28,
+        "min": 15,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ (%)",
+        "default": 100,
+        "min": 15,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "watch": [
+      "SBFolderTitleTextField",
+      "SBFloatyFolderView"
+    ]
+  },
+  "07Status": {
+    "id": "vn.long.status.clean",
+    "name": "Thanh trạng thái gọn",
+    "description": "Ẩn riêng cột sóng, biểu tượng Wi-Fi hoặc pin trong SpringBoard.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "cell",
+        "title": "Ẩn cột sóng di động",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "wifi",
+        "title": "Ẩn biểu tượng Wi-Fi",
+        "default": false
+      },
+      {
+        "kind": "switch",
+        "key": "battery",
+        "title": "Ẩn biểu tượng pin",
+        "default": false
+      },
+      {
+        "kind": "note",
+        "title": "Giữ đồng hồ, đèn báo micro và camera. Các tùy chọn chỉ đổi giao diện."
+      }
+    ]
+  },
+  "08Widgets": {
+    "id": "vn.long.widgets",
+    "name": "Nền tiện ích",
+    "description": "Bỏ hoặc giảm độ đục của lớp nền widget mà SpringBoard cung cấp riêng.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ của nền (%)",
+        "default": 0,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Bo góc nền (pt)",
+        "default": 22,
+        "min": 0,
+        "max": 38,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Widget tự vẽ nền hoặc chỉ hiển thị một ảnh duy nhất sẽ được giữ nguyên."
+      }
+    ]
+  },
+  "09Switch": {
+    "id": "vn.long.switch.colors",
+    "name": "Màu công tắc",
+    "description": "Chọn màu công tắc đang bật và đổi màu nút gạt theo giao diện sáng hoặc tối.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "switch",
+        "key": "adaptive",
+        "title": "Màu theo chế độ sáng, tối",
+        "default": false
+      },
+      {
+        "kind": "switch",
+        "key": "thumb",
+        "title": "Đổi màu nút gạt",
+        "default": true
+      },
+      {
+        "kind": "note",
+        "title": "Áp dụng với UISwitch của SpringBoard. Giữ nguyên thao tác và trạng thái bật, tắt."
+      }
+    ]
+  },
+  "10Control": {
+    "id": "vn.long.cc.modules",
+    "name": "Ô điều khiển",
+    "description": "Bo góc và làm mờ nền từng ô trong Trung tâm điều khiển.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Bo góc (pt)",
+        "default": 18,
+        "min": 0,
+        "max": 45,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ của nền (%)",
+        "default": 84,
+        "min": 25,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "tint",
+        "title": "Phủ màu nền",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Không thay đổi kích thước lưới hoặc thao tác của nút."
+      }
+    ],
+    "watch": [
+      "CCUIContentModuleContainerView",
+      "CCUIModuleContainerView"
+    ]
+  },
+  "11Banners": {
+    "id": "vn.long.banners",
+    "name": "Thẻ thông báo",
+    "description": "Bo góc, chỉnh độ rõ và màu nền của thẻ thông báo. Không đọc nội dung tin.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Bo góc (pt)",
+        "default": 24,
+        "min": 4,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ của nền (%)",
+        "default": 86,
+        "min": 40,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "tint",
+        "title": "Thêm màu nền",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Có thể áp dụng cho cả thẻ thông báo ở màn hình khóa nếu iOS dùng chung loại giao diện."
+      }
+    ],
+    "watch": [
+      "NCNotificationShortLookView",
+      "NCNotificationBannerView",
+      "BNBannerContainerView"
+    ],
+    "period": 2
+  },
+  "12Badges": {
+    "id": "vn.long.badges.color",
+    "name": "Màu huy hiệu",
+    "description": "Đổi tông màu của huy hiệu thông báo. Giữ nguyên số và cho phép dùng chung với Huy hiệu động.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "slider",
+        "key": "strength",
+        "title": "Độ phủ màu (%)",
+        "default": 32,
+        "min": 10,
+        "max": 55,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Nếu iOS vẽ số và nền trên cùng một ảnh, màu chỉ phủ nhẹ lên ảnh."
+      }
+    ],
+    "overlay": true
+  },
+  "13Clock": {
+    "id": "vn.long.clock.style",
+    "name": "Chữ đồng hồ khóa",
+    "description": "Chỉnh phông giờ, màu chữ và kiểu số trên màn hình khóa dùng nhãn hệ thống.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Cỡ chữ giờ (pt)",
+        "default": 76,
+        "min": 45,
+        "max": 108,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "bold",
+        "title": "Chữ đậm",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "mono",
+        "title": "Chữ số rộng bằng nhau",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "tint",
+        "title": "Đổi màu giờ",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Nếu máy vẽ giờ bằng hiệu ứng thay vì nhãn, phông chữ sẽ không đổi."
+      }
+    ]
+  },
+  "14Info": {
+    "id": "vn.long.clock.info",
+    "name": "Lịch âm, giờ phụ và tốc độ mạng",
+    "description": "Hiện thêm một dòng bên dưới giờ. Chọn ngày âm tại Việt Nam, giờ UTC tùy chỉnh hoặc tốc độ mạng.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "mode",
+        "title": "0 lịch âm · 1 giờ phụ · 2 tốc độ mạng",
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "status",
+        "title": "Dưới giờ thanh trạng thái",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "lock",
+        "title": "Dưới đồng hồ màn hình khóa",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "offset",
+        "title": "Giờ phụ · lệch UTC (phút)",
+        "default": 420,
+        "min": -720,
+        "max": 840,
+        "step": 15
+      },
+      {
+        "kind": "switch",
+        "key": "weekday",
+        "title": "Thêm thứ và ngày dương",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "up",
+        "title": "Hiện tốc độ gửi thay cho nhận",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "y",
+        "title": "Dịch dòng trên thanh trạng thái (pt)",
+        "default": 0,
+        "min": -8,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "lockShift",
+        "title": "Dịch dòng trên màn hình khóa (pt)",
+        "default": 0,
+        "min": -22,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Lịch tính theo UTC+7, N là tháng nhuận. Tốc độ dùng tổng số byte của thiết bị. Giờ phụ là độ lệch cố định."
+      }
+    ],
+    "overlay": true,
+    "lunar": true,
+    "period": 2
+  },
+  "15Battery": {
+    "id": "vn.long.battery",
+    "name": "Phần trăm pin",
+    "description": "Hiện phần trăm bên trong pin bằng tùy chọn iOS khi có. Hỗ trợ kiểu tròn và màu theo mức sạc.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "round",
+        "title": "Dạng huy hiệu tròn",
+        "default": false
+      },
+      {
+        "kind": "switch",
+        "key": "paint",
+        "title": "Màu theo mức pin và trạng thái sạc",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Cỡ số (pt)",
+        "default": 10,
+        "min": 7,
+        "max": 14,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Mức pin lấy từ chính chỉ báo iOS. Nếu không có dữ liệu, tweak không hiển thị số."
+      }
+    ],
+    "overlay": true,
+    "period": 4
+  },
+  "16Sliders": {
+    "id": "vn.long.cc.percent",
+    "name": "Phần trăm thanh trượt",
+    "description": "Ghi số phần trăm trên thanh độ sáng và âm lượng trong Trung tâm điều khiển.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Cỡ chữ (pt)",
+        "default": 13,
+        "min": 9,
+        "max": 19,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "top",
+        "title": "Đặt số ở phía trên",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "chip",
+        "title": "Thêm nền tối",
+        "default": true
+      },
+      {
+        "kind": "note",
+        "title": "Số đọc trực tiếp từ thanh trượt. Tweak không thay đổi âm lượng hay độ sáng."
+      }
+    ],
+    "overlay": true,
+    "watch": [
+      "CCUIContinuousSliderView",
+      "CCUIBaseSliderView"
+    ],
+    "period": 1
+  },
+  "17Uptime": {
+    "id": "vn.long.cc.uptime",
+    "name": "Thời gian hoạt động",
+    "description": "Thêm thời gian hoạt động của hệ thống vào đầu Trung tâm điều khiển.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "short",
+        "title": "Chỉ ghi thời gian",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Cỡ chữ (pt)",
+        "default": 11,
+        "min": 9,
+        "max": 14,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "shift",
+        "title": "Vị trí dọc (pt)",
+        "default": 1,
+        "min": -12,
+        "max": 45,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Dùng systemUptime của iOS. Số giờ hoạt động có thể không tính thời gian máy ngủ."
+      }
+    ],
+    "overlay": true,
+    "period": 8,
+    "watch": [
+      "CCUIHeaderPocketView",
+      "CCUIScrollView"
+    ]
+  },
+  "18Player": {
+    "id": "vn.long.music.panel",
+    "name": "Thẻ phát nhạc",
+    "description": "Giảm độ đục nền thẻ phát nhạc, bo góc ảnh bìa và tùy chọn xoay ảnh.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ của nền (%)",
+        "default": 0,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Góc ảnh bìa (pt)",
+        "default": 18,
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "spin",
+        "title": "Xoay ảnh bìa",
+        "default": false
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ tác động đến thẻ nhạc do SpringBoard vẽ. Hiệu ứng xoay tạm dừng khi hệ thống báo tiết kiệm pin."
+      }
+    ],
+    "motion": true,
+    "watch": [
+      "MRUNowPlayingView",
+      "MediaControlsPanelView"
+    ]
+  },
+  "19Analog": {
+    "id": "vn.long.lock.analog",
+    "name": "Đồng hồ kim",
+    "description": "Thêm mặt đồng hồ kim nhỏ bên cạnh giờ màn hình khóa, có kim giờ, phút và bốn vạch mốc.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "right",
+        "title": "Đặt bên phải",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Đường kính (pt)",
+        "default": 44,
+        "min": 32,
+        "max": 78,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "dy",
+        "title": "Dịch dọc (pt)",
+        "default": 0,
+        "min": -55,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Đồng hồ theo giờ trên máy. Không xóa giờ số của hệ thống."
+      }
+    ],
+    "overlay": true,
+    "period": 5
+  },
+  "20Download": {
+    "id": "vn.long.download.progress",
+    "name": "Tiến độ tải ứng dụng",
+    "description": "Hiển thị phần trăm tải và thanh tiến độ ngay trên biểu tượng ứng dụng đang cài.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "switch",
+        "key": "number",
+        "title": "Hiện phần trăm",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "bar",
+        "title": "Hiện thanh ngang",
+        "default": true
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ hiển thị khi biểu tượng cung cấp tiến độ. Tự gỡ nhãn khi tải xong."
+      }
+    ],
+    "overlay": true,
+    "period": 3
+  },
+  "21GroupCount": {
+    "id": "vn.long.notifications.total",
+    "name": "Số thông báo trong nhóm",
+    "description": "Gắn số lượng vào từng nhóm thông báo thu gọn, chỉ dùng bộ đếm sẵn có của iOS.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "limit",
+        "title": "Thu gọn số lớn thành 99+",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "left",
+        "title": "Đặt số bên trái",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Không truy cập nội dung, người gửi hay danh sách tin nhắn."
+      }
+    ],
+    "overlay": true,
+    "watch": [
+      "NCNotificationListCoalescingHeaderView",
+      "NCNotificationListSectionHeaderView"
+    ]
+  },
+  "22Edge": {
+    "id": "vn.long.edge",
+    "name": "Viền màn hình chính",
+    "description": "Tạo viền mảnh dọc mép màn hình chính với màu cố định hoặc đổi màu luân phiên.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "width",
+        "title": "Bề dày (pt)",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ rõ (%)",
+        "default": 75,
+        "min": 10,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "cycle",
+        "title": "Đổi màu theo chu kỳ",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Hiệu ứng chỉ nằm trên màn hình chính và không chặn thao tác."
+      }
+    ],
+    "overlay": true,
+    "period": 4
+  },
+  "23Switcher": {
+    "id": "vn.long.switcher.motion",
+    "name": "Hiệu ứng đa nhiệm",
+    "description": "Thêm nhịp chuyển khi thẻ đa nhiệm xuất hiện. Tùy chỉnh độ phóng và góc bo.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "size",
+        "title": "Kích thước ban đầu (%)",
+        "default": 91,
+        "min": 75,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "time",
+        "title": "Thời gian vào (ms)",
+        "default": 260,
+        "min": 150,
+        "max": 600,
+        "step": 10
+      },
+      {
+        "kind": "switch",
+        "key": "round",
+        "title": "Chỉnh bo góc",
+        "default": false
+      },
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Bán kính (pt)",
+        "default": 24,
+        "min": 8,
+        "max": 42,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Bỏ qua chuyển động khi hệ thống báo nguồn điện thấp hoặc Giảm chuyển động."
+      }
+    ],
+    "motion": true,
+    "watch": [
+      "SBAppSwitcherPageView",
+      "SBFluidSwitcherItemContainer",
+      "SBAppSwitcherReusableSnapshotView"
+    ]
+  },
+  "24Notch": {
+    "id": "vn.long.battery.strip",
+    "name": "Vạch pin trên cùng",
+    "description": "Biểu diễn mức pin bằng hai vạch ngắn sát mép trên, chừa khoảng trống ở giữa cho cụm camera.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "gap",
+        "title": "Khoảng trống giữa (pt)",
+        "default": 146,
+        "min": 60,
+        "max": 230,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "width",
+        "title": "Độ dày (pt)",
+        "default": 3,
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "low",
+        "title": "Màu đỏ khi pin còn 20% hoặc ít hơn",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ dùng dữ liệu từ chỉ báo pin hiện có trong SpringBoard."
+      }
+    ],
+    "overlay": true,
+    "period": 6
+  },
+  "25Power": {
+    "id": "vn.long.battery.notice",
+    "name": "Báo pin nhỏ",
+    "description": "Hiện thẻ tạm thời khi pin xuống ngưỡng đã chọn, khi cắm hoặc rút sạc trên màn hình chính.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "threshold",
+        "title": "Báo pin yếu (%)",
+        "default": 20,
+        "min": 5,
+        "max": 50,
+        "step": 5
+      },
+      {
+        "kind": "switch",
+        "key": "charging",
+        "title": "Báo khi nối và ngắt sạc",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "duration",
+        "title": "Thời gian (giây)",
+        "default": 6,
+        "min": 2,
+        "max": 14,
+        "step": 2
+      },
+      {
+        "kind": "note",
+        "title": "Bổ sung thẻ riêng trên màn hình chính. iOS vẫn hiển thị cảnh báo nguồn mặc định."
+      }
+    ],
+    "period": 2,
+    "overlay": true
+  },
+  "26Pages": {
+    "id": "vn.long.pages.motion",
+    "name": "Chuyển trang biểu tượng",
+    "description": "Hiệu ứng xoay, thu phóng hoặc trượt nhẹ khi trang biểu tượng được gắn vào màn hình chính.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "effect",
+        "title": "0 xoay nhẹ · 1 thu phóng · 2 trượt lên",
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "duration",
+        "title": "Thời lượng (ms)",
+        "default": 350,
+        "min": 150,
+        "max": 800,
+        "step": 10
+      },
+      {
+        "kind": "note",
+        "title": "Tùy iOS, trang lưu sẵn sẽ không chạy lại hiệu ứng khi vuốt. Không đổi thứ tự ứng dụng."
+      }
+    ],
+    "watch": [
+      "SBIconListView"
+    ],
+    "motion": true,
+    "period": 7
+  },
+  "27KeyDock": {
+    "id": "vn.long.keydock",
+    "name": "Nền thanh bàn phím",
+    "description": "Chỉnh màu dải dưới bàn phím trong SpringBoard, hỗ trợ nền đen OLED và nền màu.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "black",
+        "title": "Nền đen",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "tone",
+        "title": "Màu · 0 xanh dương, 1 ngọc, 2 tím, 3 hồng, 4 cam, 5 lục, 6 trắng, 7 đen",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "slider",
+        "key": "opacity",
+        "title": "Độ đậm (%)",
+        "default": 100,
+        "min": 15,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ đổi nền của thanh dưới nếu iOS tạo thanh trong SpringBoard. Không truy cập phím hoặc nội dung nhập."
+      }
+    ],
+    "watch": [
+      "UIKeyboardDockView",
+      "UIKeyboardBackgroundView"
+    ],
+    "period": 6
+  },
+  "28Monitor": {
+    "id": "vn.long.home.monitor",
+    "name": "Thông số máy",
+    "description": "Dòng thông tin gọn trên màn hình chính, gồm RAM vật lý, số lõi đang hoạt động và mức nhiệt hệ thống.",
+    "prefs": [
+      {
+        "kind": "switch",
+        "key": "memory",
+        "title": "Tổng RAM vật lý",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "cores",
+        "title": "Số lõi hoạt động",
+        "default": true
+      },
+      {
+        "kind": "switch",
+        "key": "temp",
+        "title": "Trạng thái nhiệt",
+        "default": true
+      },
+      {
+        "kind": "slider",
+        "key": "y",
+        "title": "Khoảng cách từ mép trên (pt)",
+        "default": 64,
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "kind": "switch",
+        "key": "chip",
+        "title": "Nền tối",
+        "default": true
+      },
+      {
+        "kind": "note",
+        "title": "Hiển thị tổng RAM theo GiB. Mức nhiệt theo phân loại của iOS, không phải nhiệt độ tính bằng độ C."
+      }
+    ],
+    "period": 8,
+    "overlay": true
+  },
+  "29Artwork": {
+    "id": "vn.long.cc.artwork",
+    "name": "Ảnh bìa trong nền nhạc",
+    "description": "Dùng ảnh bìa đang hiển thị làm nền mờ cho thẻ điều khiển nhạc.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "intensity",
+        "title": "Độ hiện của ảnh (%)",
+        "default": 30,
+        "min": 10,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "radius",
+        "title": "Bo góc ảnh nền (pt)",
+        "default": 20,
+        "min": 0,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Chỉ dùng ảnh đang hiện trên thẻ. Không lưu ảnh hoặc tên bài hát."
+      }
+    ],
+    "overlay": true,
+    "watch": [
+      "MRUControlCenterView",
+      "MRUNowPlayingView",
+      "MediaControlsPanelView"
+    ]
+  },
+  "30Spacing": {
+    "id": "vn.long.icons.spacing",
+    "name": "Khoảng cách biểu tượng",
+    "description": "Điều chỉnh khoảng cách giữa các biểu tượng và dịch hàng theo chiều dọc. Không lưu thay đổi vào bố cục gốc.",
+    "prefs": [
+      {
+        "kind": "slider",
+        "key": "horizontal",
+        "title": "Khoảng cách ngang (%)",
+        "default": 95,
+        "min": 85,
+        "max": 104,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "vertical",
+        "title": "Khoảng cách dọc (%)",
+        "default": 96,
+        "min": 85,
+        "max": 104,
+        "step": 1
+      },
+      {
+        "kind": "slider",
+        "key": "offset",
+        "title": "Dịch dọc (pt)",
+        "default": 0,
+        "min": -30,
+        "max": 30,
+        "step": 1
+      },
+      {
+        "kind": "note",
+        "title": "Bỏ qua Dock, thư mục, trang có widget và chế độ sửa màn hình. iOS có thể sắp xếp lại sau khi đổi trang."
+      }
+    ],
+    "period": 5,
+    "watch": [
+      "SBIconListView"
+    ]
+  }
+}
