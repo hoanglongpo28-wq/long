@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Dot Ads",
+  "short_name": "Dot Ads",
+  "version": "3.0.0",
+  "description": "Lọc quảng cáo trong Safari. Chạm chấm màu để bật tắt, nhấn giữ để chỉnh bộ lọc.",
+  "icons": {
+    "48": "icons/dot48.png",
+    "96": "icons/dot96.png",
+    "128": "icons/dot128.png",
+    "512": "icons/dot512.png",
+    "1024": "icons/dot1024.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Dot Ads",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/dot48.png",
+      "96": "icons/dot96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "storage.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
